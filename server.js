@@ -23,7 +23,7 @@ const genAI = geminiKey ? new GoogleGenerativeAI(geminiKey) : null;
 const groq = groqKey ? new Groq({ apiKey: groqKey }) : null;
 
 let activeProvider = groqKey ? "groq" : "gemini";
-let activeModel = groqKey ? "llama-3.3-70b-versatile" : "gemini-2.0-flash-lite";
+let activeModel = groqKey ? "gpt-oss-120b" : "gemini-2.0-flash-lite";
 
 function isQuotaError(err) {
   const msg = (err.message || "").toLowerCase();
@@ -75,7 +75,7 @@ async function callGroq(prompt) {
   if (!groq) throw new Error("Groq not configured");
   return groq.chat.completions.create({
     messages: [{ role: "user", content: prompt }],
-    model: "llama-3.3-70b-versatile",
+    model: "gpt-oss-120b",
     temperature: 0.7,
     max_tokens: 2048,
     stream: false,
@@ -86,7 +86,7 @@ async function callGroqStream(prompt) {
   if (!groq) throw new Error("Groq not configured");
   return groq.chat.completions.create({
     messages: [{ role: "user", content: prompt }],
-    model: "llama-3.3-70b-versatile",
+    model: "gpt-oss-120b",
     temperature: 0.7,
     max_tokens: 2048,
     stream: true,
